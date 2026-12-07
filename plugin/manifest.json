@@ -19,7 +19,8 @@
     "allowMultiple": false,
     "defaultSection": "right",
     "defaults": {
-      "gpGateway": ""
+      "gpGateway": "",
+      "gpIcon": "󰖂"
     },
     "schema": [
       {
@@ -28,6 +29,13 @@
         "label": "VPN Gateway",
         "description": "GlobalProtect gateway address, e.g. vpn.perusahaan.co.id",
         "defaultValue": ""
+      },
+      {
+        "key": "gpIcon",
+        "type": "string",
+        "label": "VPN Icon",
+        "description": "Nerd Font icon for the bar button (default: 󰖂)",
+        "defaultValue": "󰖂"
       }
     ]
   }

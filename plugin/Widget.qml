@@ -26,6 +26,10 @@ Panel {
   readonly property int barSize: bar ? bar.barSize : Style.bar.sizeHorizontal
 
   readonly property string configuredGateway: String(setting("gpGateway", "")).trim()
+  readonly property string configuredIcon: {
+    var icon = String(setting("gpIcon", "󰖂")).trim()
+    return icon !== "" ? icon : "󰖂"
+  }
   property string gateway: configuredGateway
   property string username: ""
   property string password: ""
@@ -470,13 +474,11 @@ Panel {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: "VPN"
-    labelVisible: true
-    fontSize: Style.font.caption
-    slotSize: Style.bar.statusSlot
+    text: root.configuredIcon
     active: root.connected
     activeColor: Color.accent
-    tooltipText: root.connected ? "GlobalProtect: connected (click for details)" : "GlobalProtect: click to connect"
+    tooltipText: root.connected ? "GlobalProtect: connected (click for details)"
+      : (connectProcess.running ? "GlobalProtect: connecting..." : "GlobalProtect: click to connect")
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.LeftButton) {
         if (root.opened) root.close()
